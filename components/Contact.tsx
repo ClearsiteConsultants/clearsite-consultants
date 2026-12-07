@@ -234,7 +234,7 @@ export default function Contact() {
                 <Textarea
                   id="contact-message"
                   name="message"
-                  placeholder="Tell us about your business and website goals..."
+                  placeholder="What would you like to make easier for your customers or your team?"
                   rows={4}
                   className={lower.contactField}
                   value={formValues.message}

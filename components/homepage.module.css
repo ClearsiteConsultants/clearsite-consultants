@@ -324,11 +324,17 @@
 }
 
 .serviceCard {
+  --service-interaction: 0;
+  --service-icon-progress: var(--service-interaction);
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: start;
   gap: 0.65rem;
   padding: 0.65rem 0.7rem 0.8rem;
+}
+
+.serviceCard:has(.serviceLink:focus-visible) {
+  --service-interaction: 1;
 }
 
 .cardWaves::before,
@@ -365,7 +371,39 @@
 }
 
 .serviceIcon {
+  --service-icon-width: 67%;
   width: clamp(2.15rem, 10vw, 3.4rem);
+}
+
+.serviceIcon > svg,
+.serviceGear {
+  width: var(--service-icon-width);
+}
+
+.serviceGear {
+  display: block;
+  aspect-ratio: 1;
+  transform-origin: center;
+}
+
+.serviceGear svg {
+  display: block;
+  width: 100%;
+}
+
+.websiteHeader,
+.websiteBlock {
+  opacity: var(--service-icon-progress);
+  transform: translateY(calc(1.2px * (1 - var(--service-icon-progress))));
+}
+
+.appPanel {
+  transform: translateY(calc(12px * (1 - var(--service-icon-progress))));
+}
+
+.appCheck {
+  stroke-dasharray: 1;
+  stroke-dashoffset: calc(1 - var(--service-icon-progress));
 }
 
 .serviceCopy h3 {
@@ -383,20 +421,72 @@
 }
 
 .serviceLink {
+  --service-tint: calc(100% * var(--service-interaction));
   display: grid;
   width: 44px;
   height: 44px;
   align-self: center;
   place-items: center;
-  border: 1px solid #a7d4fa;
+  border: 1px solid color-mix(in srgb, #a7d4fa, var(--blue) var(--service-tint));
   border-radius: 50%;
-  background: #fff;
-  color: var(--blue);
+  background: color-mix(in srgb, #fff, var(--blue) var(--service-tint));
+  color: color-mix(in srgb, var(--blue), #fff var(--service-tint));
   box-shadow: 0 2px 5px rgb(14 65 116 / 12%);
 }
 
-.serviceLink:hover {
-  background: #e8f4ff;
+@media (hover: hover) and (pointer: fine) {
+  .serviceCard:hover {
+    --service-interaction: 1;
+  }
+}
+
+@media (hover: none), (pointer: coarse) {
+  .serviceCard[data-play-on-entry] {
+    --service-icon-progress: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .serviceCard.cardWaves::before,
+  .serviceCard.cardWaves::after {
+    transform: scaleX(calc(1 + 0.1 * var(--service-interaction)));
+    transform-origin: left center;
+    transition: transform 240ms ease-out;
+  }
+
+  .serviceLink {
+    transition: background-color 200ms ease-out, color 200ms ease-out, border-color 200ms ease-out;
+  }
+
+  .websiteHeader,
+  .websiteBlock {
+    transition-property: opacity, transform;
+    transition-duration: calc(185ms * var(--service-icon-progress));
+    transition-timing-function: ease-out;
+  }
+
+  .websiteBlock {
+    transition-delay: calc(115ms * var(--service-icon-progress));
+  }
+
+  .websiteBlock + .websiteBlock {
+    transition-delay: calc(210ms * var(--service-icon-progress));
+  }
+
+  .appPanel {
+    transition: transform calc(235ms * var(--service-icon-progress)) ease-out;
+  }
+
+  .appCheck {
+    transition: stroke-dashoffset calc(245ms * var(--service-icon-progress)) ease-out
+      calc(225ms * var(--service-icon-progress));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serviceCard {
+    --service-icon-progress: 1;
+  }
 }
 
 .whyUs {
@@ -646,14 +736,11 @@
   }
 
   .serviceIcon {
+    --service-icon-width: 88%;
     width: 3.5rem;
     aspect-ratio: 1.15;
     place-items: center start;
     background: transparent;
-  }
-
-  .serviceIcon svg {
-    width: 88%;
   }
 
   .serviceCopy h3 {
