@@ -7,6 +7,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
 import { handleAnchorClick } from "@/lib/utils";
+import styles from "./homepage.module.css";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -18,6 +19,13 @@ import {
 type HeaderProps = {
   showNavigation?: boolean;
 };
+
+const homeNavigation = [
+  { id: "services", label: "Services" },
+  { id: "why-us", label: "Why Us" },
+  { id: "pricing", label: "Pricing" },
+  { id: "contact", label: "Contact" },
+];
 
 function getInitials(firstName?: string, lastName?: string, name?: string | null, email?: string | null): string {
   if (firstName && lastName) {
@@ -47,6 +55,7 @@ export default function Header({ showNavigation = true }: HeaderProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isProfileMenuOpen, setIsProfileMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const recoverBodyInteraction = () => {
@@ -127,7 +136,7 @@ export default function Header({ showNavigation = true }: HeaderProps) {
 
     if (pathname === "/") {
       event.preventDefault();
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0 });
       if (window.location.hash) {
         window.history.replaceState(null, "", "/");
       }
@@ -160,6 +169,23 @@ export default function Header({ showNavigation = true }: HeaderProps) {
   const isHomepage = pathname === "/";
   const showFullNavigation = showNavigation && isHomepage;
   const showSimplifiedNavigation = showNavigation && !isHomepage;
+
+  const renderHomeLinks = () =>
+    homeNavigation.map(({ id, label }) => (
+      <Link key={id} href={`/#${id}`} onClick={(event) => onAnchorClick(event, id)}>
+        {label}
+      </Link>
+    ));
+
+  const renderConsultLink = () => (
+    <Link
+      href="/#contact"
+      className={`${styles.action} ${styles.primaryAction} ${styles.headerConsult}`}
+      onClick={(event) => onAnchorClick(event, "contact")}
+    >
+      Book a Free Consult
+    </Link>
+  );
 
   const renderProfileMenu = () => (
     <DropdownMenu modal={false} open={isProfileMenuOpen} onOpenChange={setIsProfileMenuOpen}>
@@ -217,59 +243,75 @@ export default function Header({ showNavigation = true }: HeaderProps) {
   );
 
   return (
-    <header ref={headerRef} className="fixed top-0 left-0 right-0 z-[100] isolate pointer-events-auto bg-white/80 backdrop-blur border-b border-gray-200/70">
-      <div className="mx-auto w-full max-w-[1800px] px-3 py-3 sm:px-5 lg:px-6">
-        <div className="flex items-center justify-between">
+    <header
+      ref={headerRef}
+      className={isHomepage ? styles.header : "fixed top-0 left-0 right-0 z-[100] isolate pointer-events-auto bg-white/80 backdrop-blur border-b border-gray-200/70"}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && isMenuOpen) {
+          setIsMenuOpen(false);
+          menuButtonRef.current?.focus();
+        }
+      }}
+    >
+      <div className={isHomepage ? styles.container : "mx-auto w-full max-w-[1800px] px-3 py-3 sm:px-5 lg:px-6"}>
+        <div className={isHomepage ? styles.headerBar : "flex items-center justify-between"}>
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 group" onClick={handleHomeClick}>
-            <div className="w-10 h-10 border border-gray-200 flex items-center justify-center">
+          {isHomepage ? (
+            <Link href="/" className={styles.brand} onClick={handleHomeClick}>
               <Image
-                src="/clearsite-favicon-nav.png"
-                alt="Clearsite logo"
-                width={28}
-                height={28}
-                className="w-7 h-7"
+                src="/clearsite-logo-only-cropped-transparent.png"
+                alt=""
+                width={262}
+                height={265}
+                sizes="(min-width: 900px) 64px, 48px"
               />
-            </div>
-            <span className="font-display text-lg text-gray-900 tracking-wide">
-              CLEARSITE <span className="text-primary">CONSULTANTS</span>
-            </span>
-          </Link>
+              <span><strong>Clearsite</strong> Consultants</span>
+            </Link>
+          ) : (
+            <Link href="/" className="flex items-center gap-2 group" onClick={handleHomeClick}>
+              <div className="w-10 h-10 border border-gray-200 flex items-center justify-center">
+                <Image
+                  src="/clearsite-favicon-nav.png"
+                  alt="Clearsite logo"
+                  width={28}
+                  height={28}
+                  className="w-7 h-7"
+                />
+              </div>
+              <span className="font-display text-lg text-gray-900 tracking-wide">
+                CLEARSITE <span className="text-primary">CONSULTANTS</span>
+              </span>
+            </Link>
+          )}
 
           {showFullNavigation && (
             <>
               {/* Desktop Navigation */}
-              <div className="hidden min-[900px]:flex items-center gap-8">
-                <nav className="flex items-center gap-8">
-                  <Link href="/#services" onClick={(e) => onAnchorClick(e, "services")} className="text-gray-600 hover:text-primary transition-colors font-medium">
-                    Services
-                  </Link>
-                  <Link href="/#why-us" onClick={(e) => onAnchorClick(e, "why-us")} className="text-gray-600 hover:text-primary transition-colors font-medium">
-                    Why Us
-                  </Link>
-                  <Link href="/#pricing" onClick={(e) => onAnchorClick(e, "pricing")} className="text-gray-600 hover:text-primary transition-colors font-medium">
-                    Pricing
-                  </Link>
-                  <Link href="/#contact" onClick={(e) => onAnchorClick(e, "contact")} className="text-gray-600 hover:text-primary transition-colors font-medium">
-                    Contact
-                  </Link>
+              <div className={styles.desktopHeaderActions}>
+                <nav className={styles.desktopNavigation} aria-label="Main navigation">
+                  {renderHomeLinks()}
                 </nav>
-
                 {isAuthenticated ? (
                   renderProfileMenu()
                 ) : (
-                  <Link href="/login" onClick={handleNavLinkClick} className="font-bold text-primary hover:text-primary/80 transition-colors">
+                  <Link href="/login" onClick={handleNavLinkClick} className={styles.portalLink}>
                     Client Portal
                   </Link>
                 )}
+                {renderConsultLink()}
               </div>
 
               {/* Mobile Menu Button */}
               <button
-                className="min-[900px]:hidden text-gray-800"
+                ref={menuButtonRef}
+                type="button"
+                className={styles.menuToggle}
+                aria-label={isMenuOpen ? "Close menu" : "Open menu"}
+                aria-expanded={isMenuOpen}
+                aria-controls="homepage-mobile-nav"
                 onClick={handleMenuButtonClick}
               >
-                {isMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {isMenuOpen ? <X size={27} aria-hidden="true" /> : <Menu size={27} aria-hidden="true" />}
               </button>
             </>
           )}
@@ -278,21 +320,9 @@ export default function Header({ showNavigation = true }: HeaderProps) {
         </div>
 
         {/* Mobile Navigation */}
-        {showFullNavigation && isMenuOpen && (
-          <nav className="min-[900px]:hidden pt-6 pb-4 flex flex-col gap-4 animate-fade-in">
-            <Link href="/#services" onClick={(e) => onAnchorClick(e, "services")} className="text-gray-600 hover:text-primary transition-colors font-medium py-2">
-              Services
-            </Link>
-            <Link href="/#why-us" onClick={(e) => onAnchorClick(e, "why-us")} className="text-gray-600 hover:text-primary transition-colors font-medium py-2">
-              Why Us
-            </Link>
-            <Link href="/#pricing" onClick={(e) => onAnchorClick(e, "pricing")} className="text-gray-600 hover:text-primary transition-colors font-medium py-2">
-              Pricing
-            </Link>
-            <Link href="/#contact" onClick={(e) => onAnchorClick(e, "contact")} className="text-gray-600 hover:text-primary transition-colors font-medium py-2">
-              Contact
-            </Link>
-
+        {showFullNavigation && (
+          <nav id="homepage-mobile-nav" hidden={!isMenuOpen} className={styles.mobileNavigation} aria-label="Main navigation">
+            {renderHomeLinks()}
             {isAuthenticated ? (
               <>
                 <Link href={portalHref} onClick={handleNavLinkClick} className="font-bold text-primary hover:text-primary/80 transition-colors py-2">
@@ -318,6 +348,7 @@ export default function Header({ showNavigation = true }: HeaderProps) {
                 Client Portal
               </Link>
             )}
+            {renderConsultLink()}
           </nav>
         )}
       </div>

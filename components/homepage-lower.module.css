@@ -1,0 +1,343 @@
+.pricing,
+.contact {
+  padding-block: clamp(2.5rem, 5.7vw, 5rem);
+}
+
+.pricing {
+  background: linear-gradient(160deg, #f6faff, #fff 40%, var(--mist));
+}
+
+.introCopy {
+  --intro-copy-width: 54ch;
+  text-wrap: pretty;
+}
+
+.offerGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(0.9rem, 2vw, 1.5rem);
+  margin-top: clamp(1.35rem, 3vw, 2.3rem);
+}
+
+.offerCard {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  padding: clamp(1.05rem, 3vw, 2rem);
+  padding-bottom: clamp(1.9rem, 4.5vw, 3.5rem);
+}
+
+.offerCard[data-featured="true"] {
+  border-color: #9dc6eb;
+}
+
+.planHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.7rem;
+}
+
+.planHeader > :first-child {
+  width: clamp(2.5rem, 5vw, 3.15rem);
+  flex: none;
+}
+
+.planHeading {
+  min-width: 0;
+  flex: 1 1 9rem;
+}
+
+.planHeading :where(h3, h4),
+.contactCard h3 {
+  font-size: clamp(1.13rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.planHeading p {
+  margin-top: 0.24rem;
+  color: var(--body-ink);
+  font-size: 0.875rem;
+  line-height: 1.3;
+}
+
+.featuredBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  margin-left: auto;
+  border-radius: 999px;
+  padding: 0.28rem 0.6rem;
+  background: #eaf4fe;
+  color: var(--deep-blue);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.planPrice {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  border-block: 1px solid #dce9f6;
+  padding-block: 0.92rem;
+}
+
+.setupPrice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.1rem 0.6rem;
+  color: var(--body-ink);
+  font-size: 0.875rem;
+}
+
+.setupPrice strong {
+  color: var(--ink);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.maintenancePrice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.45rem;
+  border-radius: 0.45rem;
+  padding: 0.38rem 0.6rem;
+  background: #eaf4fe;
+  color: var(--deep-blue);
+  font-size: 0.83rem;
+}
+
+.planFeatures {
+  display: grid;
+  gap: 0.55rem;
+  color: var(--body-ink);
+  line-height: 1.4;
+}
+
+.planFeatures li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0.55rem;
+}
+
+.planFeatures svg {
+  margin-top: 0.1rem;
+  color: var(--blue);
+}
+
+.addons {
+  color: var(--body-ink);
+  font-size: 0.875rem;
+  line-height: 1.4;
+}
+
+.addons p {
+  margin-bottom: 0.45rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.addons ul {
+  display: grid;
+  gap: 0.3rem 1.35rem;
+  padding-left: 1rem;
+  list-style: disc;
+}
+
+.addons li::marker {
+  color: var(--blue);
+}
+
+.offerAction {
+  align-self: stretch;
+  margin-top: auto;
+}
+
+.additionalServices {
+  margin-top: clamp(2.25rem, 5.2vw, 4.5rem);
+  border-top: 1px solid var(--line);
+  padding-top: clamp(1.65rem, 3.6vw, 3rem);
+}
+
+.additionalServices > div:first-child h3 {
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.servicePrice {
+  color: var(--deep-blue);
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.serviceDescription {
+  max-width: 58ch;
+  margin-top: -0.55rem;
+  color: var(--body-ink);
+  line-height: 1.45;
+}
+
+.contact {
+  background: #fff;
+}
+
+.contactGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  margin-top: clamp(1.35rem, 3vw, 2.3rem);
+}
+
+.contactCard {
+  min-width: 0;
+  padding: clamp(1.05rem, 3vw, 2rem);
+}
+
+.contactForm,
+.fieldPair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.95rem;
+}
+
+.contactForm {
+  margin-top: 1.25rem;
+}
+
+.contactForm label {
+  display: grid;
+  min-width: 0;
+  gap: 0.4rem;
+  color: var(--body-ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.contactField {
+  min-height: 44px;
+  border-color: var(--line);
+  border-radius: 0.55rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+textarea.contactField {
+  min-height: 7rem;
+}
+
+.contactSubmit {
+  height: auto;
+  width: 100%;
+  margin-top: 0.15rem;
+  letter-spacing: normal;
+  text-transform: none;
+  white-space: normal;
+}
+
+.contactDetails {
+  align-self: start;
+}
+
+.contactDetails li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.85rem;
+  padding-block: 0.9rem;
+  overflow-wrap: anywhere;
+}
+
+.contactDetails li + li {
+  border-top: 1px solid #deebf6;
+}
+
+.contactDetails li > span {
+  width: 2.6rem;
+}
+
+.contactLabel {
+  margin-bottom: 0.14rem;
+  color: var(--body-ink);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+
+.contactDetails a {
+  color: var(--deep-blue);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.footer {
+  padding-block: clamp(1.85rem, 4vw, 3rem);
+  background: linear-gradient(115deg, #103e70, #082a54 72%);
+  color: #dcecff;
+}
+
+.footer :where(a, p) {
+  color: inherit;
+}
+
+.footer a {
+  border-radius: 0.2rem;
+  padding-block: 0.25rem;
+  overflow-wrap: anywhere;
+}
+
+.footer a:hover {
+  color: #fff;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+.footer a:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+.footer svg {
+  flex-shrink: 0;
+  color: #95d5fb;
+}
+
+@media (min-width: 37.5rem) {
+  .fieldPair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 45rem) {
+  .offerGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .offerAction {
+    align-self: flex-start;
+  }
+
+  .contactGrid {
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .contactDetails {
+    align-self: center;
+  }
+}
+
+@media (min-width: 62rem) {
+  .addons ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
