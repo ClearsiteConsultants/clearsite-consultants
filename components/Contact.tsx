@@ -7,6 +7,8 @@ import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useToast } from "@/hooks/use-toast";
 import { useSearchParams } from "next/navigation";
+import home from "./homepage.module.css";
+import lower from "./homepage-lower.module.css";
 import {
   applyClientProfilePrefill,
   applyMessagePrefill,
@@ -173,99 +175,94 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-24 bg-white">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <p className="text-primary font-medium mb-2 tracking-wider uppercase">Get In Touch</p>
-          <h2 className="font-display text-4xl md:text-6xl text-gray-900 mb-4">
-            START YOUR PROJECT
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Let&apos;s discuss your business goals and how we can build a website that drives real results. We&apos;ll get back to you within 24 hours.
+    <section id="contact" className={lower.contact} aria-labelledby="contact-title">
+      <div className={home.container}>
+        <div className={home.sectionIntro}>
+          <h2 id="contact-title">Start Your Project</h2>
+          <p className={lower.introCopy}>
+            Let us know what you’d like to build. We’ll get back to you within 24 hours.
           </p>
         </div>
 
-        <div className="grid min-w-0 lg:grid-cols-2 gap-12">
-          {/* Contact Form */}
-          <div className="contact-form-card min-w-0 max-w-full overflow-hidden p-8 rounded-2xl bg-gray-50 border border-gray-200">
-            <h3 className="contact-form-title font-display text-2xl text-gray-900 mb-6">Send Us a Message</h3>
-            <form onSubmit={handleSubmit} className="space-y-6 min-w-0">
-              <div className="grid min-w-0 sm:grid-cols-2 gap-4">
-                <div className="min-w-0">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Name</label>
+        <div className={lower.contactGrid}>
+          <div className={`${home.cardSurface} ${lower.contactCard}`}>
+            <h3>Send Us a Message</h3>
+            <form onSubmit={handleSubmit} className={lower.contactForm}>
+              <div className={lower.fieldPair}>
+                <label htmlFor="contact-name">
+                  Name
                   <Input
+                    id="contact-name"
                     name="name"
                     placeholder="Your name"
-                    className="bg-white border-gray-300"
+                    autoComplete="name"
+                    className={lower.contactField}
                     value={formValues.name}
                     onChange={(event) => handleFieldChange("name", event.target.value)}
                     required
                   />
-                </div>
-                <div className="min-w-0">
-                  <label className="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                </label>
+                <label htmlFor="contact-email">
+                  Email
                   <Input
+                    id="contact-email"
                     name="email"
                     type="email"
                     placeholder="your@email.com"
-                    className="bg-white border-gray-300"
+                    autoComplete="email"
+                    className={lower.contactField}
                     value={formValues.email}
                     onChange={(event) => handleFieldChange("email", event.target.value)}
                     required
                   />
-                </div>
+                </label>
               </div>
-              <div className="min-w-0">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Business Name</label>
+              <label htmlFor="contact-business">
+                Business Name
                 <Input
+                  id="contact-business"
                   name="business_name"
                   placeholder="Your company name"
-                  className="bg-white border-gray-300"
+                  autoComplete="organization"
+                  className={lower.contactField}
                   value={formValues.business_name}
                   onChange={(event) => handleFieldChange("business_name", event.target.value)}
                 />
-              </div>
-              <div className="min-w-0">
-                <label className="block text-sm font-medium text-gray-700 mb-2">Message</label>
+              </label>
+              <label htmlFor="contact-message">
+                Message
                 <Textarea
+                  id="contact-message"
                   name="message"
                   placeholder="Tell us about your business and website goals..."
                   rows={4}
-                  className="bg-white border-gray-300"
+                  className={lower.contactField}
                   value={formValues.message}
                   onChange={(event) => handleFieldChange("message", event.target.value)}
                   required
                 />
-              </div>
-              <Button type="submit" variant="hero" className="contact-submit-button h-auto w-full whitespace-normal px-4 py-4 text-sm tracking-[0.08em]" disabled={isSubmitting || isSubmitted}>
-                {isSubmitting ? 'Sending...' : isSubmitted ? 'Message Sent' : 'Send Message'}
+              </label>
+              <Button
+                type="submit"
+                className={`${home.action} ${home.primaryAction} ${lower.contactSubmit}`}
+                disabled={isSubmitting || isSubmitted}
+              >
+                {isSubmitting ? "Sending..." : isSubmitted ? "Message Sent" : "Send Message"}
               </Button>
             </form>
           </div>
 
-          {/* Contact Info */}
-          <div className="flex min-w-0 flex-col justify-center">
-            <div className="space-y-6">
-              {contactInfo.map((item) => (
-                <div key={item.label} className="flex min-w-0 items-start gap-4">
-                  <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center flex-shrink-0">
-                    <item.icon className="w-6 h-6 text-blue-600" />
-                  </div>
-                  <div className="min-w-0">
-                    <p className="text-sm text-gray-600 mb-1">{item.label}</p>
-                    {item.href ? (
-                      <a href={item.href} className="contact-info-value block break-words text-lg text-gray-900 font-medium hover:text-primary transition-colors">
-                        {item.value}
-                      </a>
-                    ) : (
-                      <p className="contact-info-value break-words text-lg text-gray-900 font-medium">{item.value}</p>
-                    )}
-                  </div>
+          <ul className={lower.contactDetails} aria-label="Contact details">
+            {contactInfo.map(({ icon: Icon, label, value, href }) => (
+              <li key={label}>
+                <span className={home.cardIcon}><Icon aria-hidden="true" /></span>
+                <div>
+                  <p className={lower.contactLabel}>{label}</p>
+                  {href ? <a href={href}>{value}</a> : <p>{value}</p>}
                 </div>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -1,68 +1,59 @@
-'use client';
+"use client";
 
-import { ArrowRight, Bot, Code, Smartphone } from "lucide-react";
+import { ArrowRight, LaptopMinimal, Settings, Smartphone } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { handleAnchorClick } from "@/lib/utils";
+import styles from "./homepage.module.css";
 
 const services = [
   {
-    icon: Code,
+    icon: LaptopMinimal,
     title: "Web Development",
-    description: "High-performance marketing sites and web apps with clean UX and solid SEO foundations.",
+    description: "Professional websites and web applications with clean design, strong performance, and SEO best practices.",
   },
   {
-    icon: Bot,
+    icon: Settings,
     title: "AI Automation",
-    description: "Automate operations, support, and lead workflows with smart AI tooling and integrations.",
+    description: "Automate tasks, improve efficiency, and connect your tools with smart, custom workflows.",
   },
   {
     icon: Smartphone,
     title: "App Development",
-    description: "Custom mobile and desktop apps that streamline your workflows and scale with your business.",
+    description: "Custom mobile and desktop applications that streamline operations and scale with your business.",
   },
 ];
 
 export default function Services() {
   const pathname = usePathname();
-  return (
-    <section id="services" className="py-24 bg-tech">
-      <div className="container mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center mb-16">
-          <p className="text-primary font-medium mb-2 tracking-wider uppercase">What We Do</p>
-          <h2 className="font-display text-4xl md:text-6xl text-gray-900 mb-4">
-            OUR SERVICES
-          </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            Custom technology solutions at affordable flat rates. From simple websites to AI automation, we help your business grow.
-          </p>
-        </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {services.map((service) => {
-            const Icon = service.icon;
-            return (
-              <div
-                key={service.title}
-                className="group h-full p-8 rounded-xl bg-white border border-gray-200 hover:border-primary/40 transition-all duration-300 shadow-sm hover:shadow-md"
-              >
-                <div className="w-12 h-12 rounded-lg bg-blue-50 flex items-center justify-center mb-5 group-hover:bg-blue-100 transition-all duration-300">
-                  <Icon className="w-6 h-6 text-primary" />
-                </div>
-                <h3 className="font-display text-2xl text-gray-900 mb-3">{service.title}</h3>
-                <p className="text-gray-600 leading-relaxed mb-6">{service.description}</p>
-                <Link
-                  href="/#contact"
-                  onClick={(e) => handleAnchorClick(e, "contact", pathname)}
-                  className="inline-flex items-center gap-2 text-primary font-semibold hover:text-primary/80 transition-colors"
-                >
-                  Learn More <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            );
-          })}
+  return (
+    <section id="services" className={styles.services} aria-labelledby="services-title">
+      <div className={styles.container}>
+        <div className={styles.sectionIntro}>
+          <p className={styles.eyebrow}>Our Services</p>
+          <h2 id="services-title">Solutions Built for Your Business</h2>
+          <p>Practical, reliable technology designed around your goals.</p>
         </div>
+        <ul className={styles.servicesGrid}>
+          {services.map(({ icon: Icon, title, description }) => (
+            <li key={title} className={`${styles.serviceCard} ${styles.cardSurface} ${styles.cardWaves}`}>
+              <div className={`${styles.cardIcon} ${styles.serviceIcon}`}><Icon aria-hidden="true" /></div>
+              <div className={styles.serviceCopy}>
+                <h3>{title}</h3>
+                <p>{description}</p>
+              </div>
+              <Link
+                className={styles.serviceLink}
+                href="/#contact"
+                aria-label={`Ask about ${title}`}
+                onClick={(event) => handleAnchorClick(event, "contact", pathname)}
+              >
+                <ArrowRight size={20} aria-hidden="true" />
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

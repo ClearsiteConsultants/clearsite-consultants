@@ -5,10 +5,10 @@ import { usePathname } from "next/navigation";
 import { Mail, Phone } from "lucide-react";
 import { handleAnchorClick } from "@/lib/utils";
 
-export default function Footer() {
+export default function Footer({ className }: { className?: string }) {
   const pathname = usePathname();
   return (
-    <footer className="py-12 bg-gray-50 border-t border-gray-200">
+    <footer className={className ?? "py-12 bg-gray-50 border-t border-gray-200"}>
       <div className="container mx-auto px-6">
         <div className="flex flex-col items-center gap-5 text-center">
           <nav className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">

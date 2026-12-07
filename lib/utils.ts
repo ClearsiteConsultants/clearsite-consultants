@@ -51,7 +51,7 @@ export function handleAnchorClick(
     const element = document.getElementById(id);
     if (element) {
       e.preventDefault();
-      element.scrollIntoView({ behavior: "smooth" });
+      element.scrollIntoView();
       // Update the URL without a full page reload or scroll jump
       window.history.pushState(null, "", `/#${id}`);
       if (onComplete) onComplete();
