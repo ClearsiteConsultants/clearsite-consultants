@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { NextRequest } from "next/server";
 
 const { authMock, sqlMock, persistApiErrorMock } = vi.hoisted(() => ({
@@ -17,6 +17,10 @@ describe("/api/admin/clients/[clientId]/billing", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     authMock.mockResolvedValue({ user: { id: "admin:1", user_type: "admin" } });
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
   });
 
   it("returns 401 when unauthorized", async () => {
@@ -42,6 +46,9 @@ describe("/api/admin/clients/[clientId]/billing", () => {
   });
 
   it("returns client invoices with summary totals and statuses", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-08-15T12:00:00Z"));
+
     sqlMock
       .mockResolvedValueOnce({
         rows: [
