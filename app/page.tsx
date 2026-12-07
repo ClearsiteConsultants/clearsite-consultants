@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
+import PixletBanner from "@/components/PixletBanner";
 import WhyUs from "@/components/WhyUs";
 import Pricing from "@/components/Pricing";
 import Contact from "@/components/Contact";
@@ -16,6 +17,7 @@ export default function Home() {
       <main>
         <Hero />
         <Services />
+        <PixletBanner />
         <WhyUs />
         <Pricing />
         <Suspense fallback={null}>
