@@ -279,7 +279,7 @@
 }
 
 .services {
-  padding-block: 0.75rem clamp(1.65rem, 3.8vw, 3.15rem);
+  padding-block: 0.75rem clamp(0.8rem, 1.6vw, 1.4rem);
   background: linear-gradient(#f7fbfe, #fff 34%, var(--mist));
 }
 
@@ -486,6 +486,194 @@
 @media (prefers-reduced-motion: reduce) {
   .serviceCard {
     --service-icon-progress: 1;
+  }
+}
+
+.pixletSection {
+  scroll-margin-top: calc(var(--header-height) + 0.75rem);
+  padding-bottom: clamp(1.25rem, 2.2vw, 2rem);
+  background: radial-gradient(ellipse 42% 60% at 68% 50%, #d8edfc, var(--mist) 76%);
+}
+
+.pixletBanner {
+  display: grid;
+  align-items: center;
+  gap: clamp(1.1rem, 3vw, 2.4rem);
+  padding: clamp(1rem, 2.7vw, 2.75rem);
+}
+
+.pixletEyebrow {
+  color: var(--deep-blue);
+  font-size: clamp(0.72rem, 1.4vw, 1rem);
+  font-weight: 700;
+  letter-spacing: 0.095em;
+  text-transform: uppercase;
+}
+
+.pixletTitle {
+  margin-block: 0.55rem 0.7rem;
+  font-size: clamp(1.65rem, 3.5vw, 3.15rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.pixletTitle span {
+  display: block;
+}
+
+.pixletDescription {
+  max-width: 47ch;
+  color: var(--body-ink);
+  font-size: clamp(0.95rem, 1.45vw, 1.125rem);
+  line-height: 1.45;
+}
+
+.pixletExample {
+  display: grid;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.pixletPrompt {
+  justify-self: center;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid #b4d5f8;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(0.75rem, 1.22vw, 0.95rem);
+  font-weight: 600;
+  text-align: center;
+}
+
+.pixletPreview {
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 0.7rem;
+  box-shadow: 0 5px 14px rgb(8 26 54 / 16%);
+}
+
+.pixletPreviewBar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.32rem 0.5rem;
+  background: linear-gradient(#fafcff, #e6edf5);
+  color: var(--body-ink);
+}
+
+.pixletWindowDots {
+  flex: 0 0 auto;
+  width: 0.38rem;
+  height: 0.38rem;
+  margin-right: 1rem;
+  border-radius: 50%;
+  background: #eb6159;
+  box-shadow: 0.5rem 0 #e9ab3a, 1rem 0 #35b667;
+}
+
+.pixletBrowserArrows {
+  display: flex;
+  gap: 0.15rem;
+}
+
+.pixletBrowserAddress {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28rem;
+  padding: 0.13rem 0.25rem;
+  border: 1px solid #d4deea;
+  border-radius: 1rem;
+  background: #f8fbff;
+  font-size: 0.625rem;
+  font-weight: 600;
+}
+
+.pixletBrowserAddress svg,
+.pixletPreviewBrand svg {
+  flex-shrink: 0;
+}
+
+.pixletPreviewHeader,
+.pixletPreviewHero {
+  background: var(--ink);
+  color: #fff;
+}
+
+.pixletPreviewHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.22rem 0.65rem;
+  padding: 0.35rem clamp(0.5rem, 1.8vw, 1.2rem);
+}
+
+.pixletPreviewBrand {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-size: clamp(0.75rem, 1.15vw, 0.95rem);
+  font-weight: 700;
+}
+
+.pixletPreviewNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem clamp(0.45rem, 1.1vw, 0.9rem);
+  font-size: clamp(0.65rem, 0.9vw, 0.75rem);
+  font-weight: 500;
+}
+
+.pixletPreviewHero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(6rem, 10.5vw, 9.5rem);
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.pixletPreviewHero img {
+  z-index: -2;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.pixletPreviewHero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(8 26 54 / 95%), rgb(8 26 54 / 68%) 60%, transparent);
+  content: "";
+}
+
+.pixletPreviewHero p {
+  max-width: 17ch;
+  font-size: clamp(0.9rem, 1.9vw, 1.5rem);
+  font-weight: 800;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.pixletPreviewAction {
+  display: inline-block;
+  margin-top: 0.55rem;
+  padding: 0.28rem 0.62rem;
+  border-radius: 0.32rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: clamp(0.65rem, 0.9vw, 0.75rem);
+  font-weight: 700;
+}
+
+@media (min-width: 900px) {
+  .pixletBanner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.06fr);
   }
 }
 
