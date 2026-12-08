@@ -96,7 +96,7 @@ export default function Pricing() {
         <div className={home.sectionIntro}>
           <h2 id="pricing-title">Pricing</h2>
           <p className={lower.introCopy}>
-            Compare our flat-rate plans. All projects start with a <strong>free initial consultation</strong>.
+            Compare our website plans. All projects start with a <strong>free initial consultation</strong>.
           </p>
         </div>
 
@@ -122,6 +122,7 @@ export default function Pricing() {
 
               <div className={lower.planPrice}>
                 <p className={lower.setupPrice}>
+                  <span className={lower.setupPriceLabel}>Starting at</span>{" "}
                   <strong>${tier.setupFee.toLocaleString()}</strong> <span>one-time setup</span>
                 </p>
                 <p className={lower.maintenancePrice}>
