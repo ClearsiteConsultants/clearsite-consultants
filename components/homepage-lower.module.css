@@ -94,6 +94,12 @@
   font-size: 0.875rem;
 }
 
+.setupPriceLabel {
+  flex-basis: 100%;
+  margin-bottom: 0.2rem;
+  font-weight: 600;
+}
+
 .setupPrice strong {
   color: var(--ink);
   font-size: clamp(2rem, 4vw, 3rem);
